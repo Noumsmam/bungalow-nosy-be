@@ -34,7 +34,7 @@ final class Remise
             || ($mois === 1 && $jour <= 5);
     }
 
-    public static function fidelite(string $nomClient, string $arrivee, string $depart, string $jour): int
+    public static function fidelite(string $email, string $arrivee, string $depart, string $jour): int
     {
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
             if (self::estHauteSaison($nuit)) {
@@ -42,16 +42,15 @@ final class Remise
             }
         }
 
-        $nomClient = trim($nomClient);
-
         $db = Base::ouvrir();
         $query = $db->prepare(
             "SELECT COUNT(*)
              FROM reservation
-             WHERE LOWER(TRIM(nom_client)) = LOWER(:nom_client)
-               AND statut = 'CONFIRMEE'"
+             WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+               AND statut = 'CONFIRMEE'
+               AND depart <= :jour"
         );
-        $query->execute(['nom_client' => $nomClient]);
+        $query->execute(['email' => trim($email), 'jour' => $jour]);
         $count = (int) $query->fetchColumn();
 
         if ($count >= 5) {
@@ -63,36 +62,31 @@ final class Remise
         return 0;
     }
 
-    public static function pourcentage(string $nomClient, string $arrivee, string $depart, string $jour): int
+    public static function pourcentage(string $email, string $arrivee, string $depart, string $jour): int
     {
         return max(
             self::longueDuree($arrivee, $depart),
-            self::fidelite($nomClient, $arrivee, $depart, $jour)
+            self::fidelite($email, $arrivee, $depart, $jour)
         );
     }
 
-    public static function montant(string $nomClient, string $arrivee, string $depart, string $jour, int $prixTotal): int
+    public static function montant(
+        string $email,
+        string $arrivee,
+        string $depart,
+        string $jour,
+        int $prixTotal,
+        ?int $pourcentage = null
+    ): int
     {
-        $pourcentage = self::pourcentage($nomClient, $arrivee, $depart, $jour);
-        return (int) round($prixTotal * ($pourcentage / 100));
+        $pourcentage ??= self::pourcentage($email, $arrivee, $depart, $jour);
+        return intdiv($prixTotal * $pourcentage + 50, 100);
     }
 
-    public static function calculerTaxe(int $idReservation, string $arrivee, string $depart): int
+    public static function calculerTaxe(int $adultes, string $arrivee, string $depart): int
     {
-        $db = Base::ouvrir();
-        $stmt = $db->prepare('
-            SELECT adultes FROM reservation WHERE id = :id
-        ');
-        $stmt->execute(['id' => $idReservation]);
-        $nbrAdultes = (int) $stmt->fetchColumn();
-
-        $nbNuits = Dates::Nuits($arrivee, $depart);
-        $nbrNuits = count($nbNuits);
-        $taxeParNuit = 2000;
-        if ($nbrNuits > 7) {
-            return (int) round(7 * $taxeParNuit * $nbrAdultes);
-        }
-        return (int) round($nbrNuits * $taxeParNuit * $nbrAdultes);
+        $nuitsTaxees = min(7, count(Dates::nuits($arrivee, $depart)));
+        return $nuitsTaxees * 2000 * $adultes;
     }
 
     public static function calculerAcompte(int $net, string $arrivee, string $jour): int

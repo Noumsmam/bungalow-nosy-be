@@ -67,12 +67,16 @@ function verifierDevis(): void {
     if(Disponibilite::estDisponible($reserv,$devis['id_bungalow'],$devis['arrivee'],$devis['depart']) == false) {
         $message[] = "Bungalow indisponible";
     }
-    if(Devis::verifierAdulteSejour(Dates::ecartJours($devis['arrivee'],$devis['depart']),$devis) == false){
+    if(Devis::verifierAdulte($devis) == false){
         $message[] = "Il faut au mois un adulte dans durant le sejour";
     }
     if(Devis::verifiercapacite($nbPers,$cap)==false){
         $message[] = "Capacite maximum depassee";
-    } else {
+    } 
+    if(Devis::verifierDureeSejour(Dates::ecartJours($devis['depart'],$devis['arrivee']))) {
+        $message[] = "Duree maximal d un sejour est dde 30 j";
+    }
+    else {
         $message[] = "demande acceptable";
     }
 

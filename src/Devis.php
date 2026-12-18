@@ -17,16 +17,20 @@
             return true;
         } 
 
-        public static function verifierAdulteSejour(int $ecart,array $demande):bool {
+        public static function verifierAdulte(array $demande):bool {
             $check = true;
-
-            if($ecart >= 30) {
-                if($demande['adultes']<1) {
-                    $check = false;
-                }
+            if($demande['adultes']<1) {
+                $check = false;
             }
             return $check;
+        }
 
+        public static function verifierDureeSejour(int $ecart): bool{
+            $check = true;
+            if($ecart > 30) {
+                $check = false;
+            }
+            return $check; 
         }
 
     }

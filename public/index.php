@@ -74,7 +74,7 @@ function verifierDevis(): void {
         $message[] = "Capacite maximum depassee";
     } 
     if(Devis::verifierDureeSejour(Dates::ecartJours($devis['depart'],$devis['arrivee']))) {
-        $message[] = "Duree maximal d un sejour est dde 30 j";
+        $message[] = "Duree maximal d un sejour est de 30 j";
     }
     else {
         $message[] = "demande acceptable";

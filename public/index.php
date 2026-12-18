@@ -5,6 +5,9 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Devis;
+use Bungalows\Disponibilite;
+use Bungalows\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,6 +55,29 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
+function verifierDevis():array {
+    $message = [];
+    $db = Base::ouvrir();
+    $devis = demande();
+    $reserv =  $db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll();
+    $nbPers = $devis['adultes'] + $devis['enfants'];
+    $stmtBung = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $stmtBung->bindValue(0,$devis['id_bungalow']);
+    $cap = $stmtBung->fetch();
+    if(Disponibilite::estDisponible($reserv,$devis['id_bungalow'],$devis['arrivee'],$devis['depart']) == false) {
+        $message[] = "Bungalow indisponible";
+    }
+    else if(Devis::verifierAdulteSejour(Dates::ecartJours($devis['depart'],$devis['arrivee']),$reserv) == false){
+        $message[] = "Il faut au mois un adulte dans durant le sejour";
+    }
+    else if(Devis::verifiercapacite($nbPers,$cap)==false){
+        $message[] = "Capacite maximum depassee";
+    } else {
+        $message[] = "demande acceptable";
+    }
+    
+    return $message;
+}
 //partie fonction ajouter 
 
 Flight::route('GET /', fn () => page());
@@ -59,7 +85,7 @@ Flight::route('GET /', fn () => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
-
+Flight::route('POST /' , fn () => verifierDevis());
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

@@ -17,7 +17,7 @@
             return true;
         } 
 
-        public static function varifierAdulteSejour(int $ecart,array $demande):bool {
+        public static function verifierAdulteSejour(int $ecart,array $demande):bool {
             $check = true;
 
             if($ecart >= 30) {
@@ -28,6 +28,6 @@
             return $check;
 
         }
-        
+
     }
 ?>

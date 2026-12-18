@@ -59,18 +59,18 @@ function verifierDevis(): void {
     $message = [];
     $db = Base::ouvrir();
     $devis = demande();
-    $reserv =  $db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll();
+    $reserv =  $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll();
     $nbPers = $devis['adultes'] + $devis['enfants'];
     $stmtBung = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
-    $stmtBung->bindValue(0,$devis['id_bungalow']);
-    $cap = $stmtBung->fetch();
+    $stmtBung->execute([$devis['id_bungalow']]);
+    $cap = (int) $stmtBung->fetchColumn();
     if(Disponibilite::estDisponible($reserv,$devis['id_bungalow'],$devis['arrivee'],$devis['depart']) == false) {
         $message[] = "Bungalow indisponible";
     }
-    else if(Devis::verifierAdulteSejour(Dates::ecartJours($devis['depart'],$devis['arrivee']),$reserv) == false){
+    if(Devis::verifierAdulteSejour(Dates::ecartJours($devis['arrivee'],$devis['depart']),$devis) == false){
         $message[] = "Il faut au mois un adulte dans durant le sejour";
     }
-    else if(Devis::verifiercapacite($nbPers,$cap)==false){
+    if(Devis::verifiercapacite($nbPers,$cap)==false){
         $message[] = "Capacite maximum depassee";
     } else {
         $message[] = "demande acceptable";

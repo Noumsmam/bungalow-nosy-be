@@ -55,7 +55,7 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-function verifierDevis():array {
+function verifierDevis(): void {
     $message = [];
     $db = Base::ouvrir();
     $devis = demande();
@@ -75,8 +75,15 @@ function verifierDevis():array {
     } else {
         $message[] = "demande acceptable";
     }
-    
-    return $message;
+
+    if (!empty($message)) {
+        Flight::render(
+            'erreurs', ['message' => $message]
+        );
+    }
+    else {
+        Flight::redirect('/');
+    }
 }
 //partie fonction ajouter 
 
@@ -85,7 +92,7 @@ Flight::route('GET /', fn () => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
-Flight::route('POST /' , fn () => verifierDevis());
+Flight::route('POST /devis' , fn () => verifierDevis());
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

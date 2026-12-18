@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | 18/12 12h36 | 1 | disponibilite (R2) | `89cb98d` | | |
 | 1 | 18/12 15h40 | 2 | tarification (R8 a R12) | `159ab42` | | |
-| 2 | | | | | | |
+| 2 | 18/12 16h | 2 | tarification (integration), insertion | `38223f6` | | |
 | 3 | | | | | | |
 
 ## Relectures croisées

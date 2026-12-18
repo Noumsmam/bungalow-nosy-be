@@ -32,6 +32,8 @@ function page(array $extra = []): void
 function demande(): array
 {
     $d = Flight::request()->data;
+    $db = Base::ouvrir();
+
     return [
         'id_bungalow' => (int) $d->id_bungalow,
         'nom_client' => trim((string) $d->nom_client),

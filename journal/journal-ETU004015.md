@@ -18,9 +18,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18 dec 12:18 | niveau 1 | R1-R3-R4  | 0f55c5e | | |
+| 1 | 18 dec 12:18 | niveau 1 | R1-R3-R4  | 0f55c5e |  | |
 | 2 | 18 dec 12:55| niveau 1 |R1-R2-R3-R4 | 699a138 | | |
-| 3 | | | | | | |
+| 3 | 18 dec 13:52 | niveau 1 | R1-R2-R3-R4 | 6f80cee | Ylang 0/4 | erreur de syntaxe  |
+| 2 | 18 dec 12:55| niveau 1 |R1-R2-R3-R4 | 699a138 | | |
 
 ## Relectures croisées
 

@@ -19,14 +19,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
+| 1 | 13:45 | copilote | pourquoi il y a une erreur 500 sur cette partie du code  | gardée | bindValue devient execute | relecture du code quel syntaxe est modifier | 6f80cee |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
+2. Une chose comprise grâce à elle : il faut utiliser execute pour une requete preparée
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
 
 ## Déclaration

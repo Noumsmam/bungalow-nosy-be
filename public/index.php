@@ -56,7 +56,7 @@ function jourDuFormulaire(): string
 }
 
 function verifierDevis(): void {
-    $message = [];
+    $erreurs = [];
     $db = Base::ouvrir();
     $devis = demande();
     $reserv =  $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll();
@@ -65,28 +65,29 @@ function verifierDevis(): void {
     $stmtBung->execute([$devis['id_bungalow']]);
     $cap = (int) $stmtBung->fetchColumn();
     if(Disponibilite::estDisponible($reserv,$devis['id_bungalow'],$devis['arrivee'],$devis['depart']) == false) {
-        $message[] = "Bungalow indisponible";
+        $erreurs[] = "Bungalow indisponible";
     }
     if(Devis::verifierAdulte($devis) == false){
-        $message[] = "Il faut au mois un adulte dans durant le sejour";
+        $erreurs[] = "Il faut au moins un adulte dans le séjour";
     }
     if(Devis::verifiercapacite($nbPers,$cap)==false){
-        $message[] = "Capacite maximum depassee";
+        $erreurs[] = "Capacité maximum dépassée";
     } 
-    if(Devis::verifierDureeSejour(Dates::ecartJours($devis['depart'],$devis['arrivee']))) {
-        $message[] = "Duree maximal d un sejour est de 30 j";
-    }
-    else {
-        $message[] = "demande acceptable";
+    if (!Devis::verifierDureeSejour(Dates::ecartJours($devis['arrivee'], $devis['depart']))) {
+        $erreurs[] = "La durée maximale d'un séjour est de 30 jours";
     }
 
-    if (!empty($message)) {
-        Flight::render(
-            'erreurs', ['message' => $message]
-        );
+    if (!empty($erreurs)) {
+        page([
+            'saisie' => $devis,
+            'resultat' => ['erreurs' => $erreurs],
+        ]);
     }
     else {
-        Flight::redirect('/');
+        page([
+            'saisie' => $devis,
+            'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+        ]);
     }
 }
 //partie fonction ajouter 

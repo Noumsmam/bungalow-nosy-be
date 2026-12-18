@@ -22,6 +22,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18 dec 12:55 | niveau 1 |R1-R2-R3-R4 | 699a138 | | |
 | 3 | 18 dec 13:52 | niveau 1 | R1-R2-R3-R4 | 6f80cee | toutes | erreur de syntaxe  |
 | 4 | 18 dec 15:17| niveau 1 |R1-R2-R3-R4 | fe7b4ea | rectification | oublie de la duree maximal de sejour |
+| 5 | 18 dec 15:55 | niveau 1 |R1-R2-R3-R4 | 35cce8e | | |
+
+
 
 ## Relectures croisées
 

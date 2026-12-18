@@ -21,7 +21,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 13:45 | copilote | pourquoi il y a une erreur 500 sur cette partie du code  | gardée | bindValue devient execute | relecture du code quel syntaxe est modifier | 6f80cee` |
 | 2 | 14:53 | claude | comment avoir seulement la date et le mois toutes en ignorant l annee | gardee | code generer | | `314a80b` |
-| 3 | | | | | | | |
+| 3 | 15:55 | copilote | arrange un peut la logique de verifierDevis car ce n est pas tres potable | modifier | arrangement de l envoie du message | | 9b949c5 |
 
 ## Bilan personnel (trois à cinq lignes)
 

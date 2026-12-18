@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RASOLONDRAIBE MAMINIAINA Nomen'Ny Avo
+**Numéro étudiant :** ETU004015
+**Binôme avec :** RABEFARIHY Rova Andrianina Lucas (ETU003904)
 
 ## Mode d'emploi
 
@@ -40,6 +40,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |  |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |

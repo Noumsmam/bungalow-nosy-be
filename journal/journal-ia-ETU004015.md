@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RASOLONDRAIBE MAMINIAINA Nomen'Ny Avo
+**Numéro étudiant :** ETU004015
+**Binôme avec :** RABEFARIHY Rova Andrianina Lucas (ETU003904)
 
 ## Règle
 
